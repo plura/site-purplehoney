@@ -1,0 +1,85 @@
+/*
+ * PurpleHoney – tokens.css
+ * Purpose: Global design tokens (:root variables only).
+ */
+
+:root {
+	/* COLORS */
+	--ph-color-primary: #41005b;
+	--ph-color-secondary: #fcc700;
+	--ph-color-accent: #e0f205;
+
+	/* Supportive Colors */
+	--ph-color-light-1: #d19efd;
+	--ph-color-light-2: #d8cefe;
+	--ph-color-neutral: #a8a59f;
+
+	/* Backgrounds */
+	--ph-color-bg: #fbf7bd;
+	--ph-color-white: #ffffff;
+	--ph-color-black: #000000;
+
+	/* Text Colors */
+	--ph-color-text-dark: var(--ph-color-primary);
+	--ph-color-text-light: var(--ph-color-white);
+	--ph-color-text-muted: var(--ph-color-neutral);
+
+	/* TYPOGRAPHY (families) */
+	--ph-font-heading: "League Spartan", sans-serif;
+	--ph-font-body: "Poppins", sans-serif;
+	--ph-font-display: "TAN Nimbus", serif;
+
+	/* Font Weights */
+	--ph-font-weight-light: 300;
+	--ph-font-weight-regular: 400;
+	--ph-font-weight-medium: 500;
+	--ph-font-weight-semibold: 600;
+	--ph-font-weight-bold: 700;
+	--ph-font-weight-extrabold: 800;
+
+	/* Line Heights */
+	--ph-line-height-tight: 1.1;
+	--ph-line-height-snug: 1.25;
+	--ph-line-height-normal: 1.5;
+	--ph-line-height-relaxed: 1.75;
+	--ph-line-height-loose: 2;
+
+	/* FLUID FONT SIZES (360–1440px target range) */
+	--ph-font-size-xs: clamp(0.75rem, calc(0.75rem + 0.0083vw), 0.875rem);
+	--ph-font-size-sm: clamp(0.875rem, calc(0.875rem + 0.0104vw), 1rem);
+	--ph-font-size-base: clamp(1rem, calc(1rem + 0.0104vw), 1.125rem);
+	--ph-font-size-lg: clamp(1.125rem, calc(1.125rem + 0.0104vw), 1.25rem);
+	--ph-font-size-xl: clamp(1.25rem, calc(1.25rem + 0.0208vw), 1.5rem);
+	--ph-font-size-2xl: clamp(1.5rem, calc(1.5rem + 0.0312vw), 1.875rem);
+	--ph-font-size-3xl: clamp(1.875rem, calc(1.875rem + 0.0521vw), 2.5rem);
+	--ph-font-size-4xl: clamp(2.5rem, calc(2.5rem + 0.0625vw), 3.25rem);
+	--ph-font-size-5xl: clamp(3rem, calc(3rem + 0.0833vw), 4rem);
+	--ph-font-size-6xl: clamp(3.5rem, calc(3.5rem + 0.125vw), 5rem);
+
+	/* SPACING SCALE */
+	--ph-space-2xs: 0.25rem;
+	--ph-space-xs: 0.5rem;
+	--ph-space-sm: 0.75rem;
+	--ph-space-md: 1rem;
+	--ph-space-lg: 1.5rem;
+	--ph-space-xl: 2rem;
+	--ph-space-2xl: 3rem;
+	--ph-space-3xl: 4rem;
+
+	/* SEMANTIC SPACING (fluid) */
+	--ph-spacing-vert: clamp(2rem, 4vw, 6rem);
+	--ph-spacing-horz: clamp(1rem, 2vw, 3rem);
+
+	/* RADII */
+	--ph-radius-sm: 6px;
+	--ph-radius-md: 12px;
+	--ph-radius-lg: 20px;
+	--ph-radius-full: 9999px;
+
+	/* CONTAINERS */
+	--ph-content-max: 72rem; /* ≈1152px */
+	--ph-wide-max: 1200px;
+
+	/* Misc */
+	color-scheme: light;
+}

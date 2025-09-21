@@ -1,0 +1,242 @@
+/*
+ * PurpleHoney – schemes.css
+ * Usage:
+ * 1) Use Block Style picker (adds .is-style-scheme-*) OR utility class (.scheme-*).
+ * 2) Targets Group/Cover/Columns/Column/Media-Text by default; extend as needed.
+ */
+
+/* Base targets (containers that will host a scheme) — low specificity via :where() */
+:where(.wp-block-group,.wp-block-cover,.wp-block-columns,.wp-block-column,.wp-block-media-text)[class*="is-style-scheme-"],
+:where([class*=" scheme-"],[class^="scheme-"]) {
+	--ph-scheme-bg: var(--ph-color-white);
+	--ph-scheme-text: var(--ph-color-text-dark);
+	--ph-scheme-link: currentColor;
+	--ph-scheme-link-hover: currentColor;
+	--ph-scheme-border: var(--ph-color-neutral);
+	--ph-scheme-muted: var(--ph-color-text-muted);
+	--ph-scheme-button-bg: var(--ph-color-primary);
+	--ph-scheme-button-text: var(--ph-color-white);
+
+	background-color: var(--ph-scheme-bg);
+	color: var(--ph-scheme-text);
+}
+
+/* Links inside schemes */
+.wp-block-group[class*="is-style-scheme-"] a,
+.wp-block-cover[class*="is-style-scheme-"] a,
+.wp-block-columns[class*="is-style-scheme-"] a,
+.wp-block-column[class*="is-style-scheme-"] a,
+.wp-block-media-text[class*="is-style-scheme-"] a,
+[class*=" scheme-"] a,
+[class^="scheme-"] a {
+	color: var(--ph-scheme-link);
+	text-decoration-color: var(--ph-scheme-link);
+	text-underline-offset: .15em;
+	text-decoration-thickness: .08em;
+}
+.wp-block-group[class*="is-style-scheme-"] a:hover,
+.wp-block-cover[class*="is-style-scheme-"] a:hover,
+.wp-block-columns[class*="is-style-scheme-"] a:hover,
+.wp-block-column[class*="is-style-scheme-"] a:hover,
+.wp-block-media-text[class*="is-style-scheme-"] a:hover,
+[class*=" scheme-"] a:hover,
+[class^="scheme-"] a:hover {
+	color: var(--ph-scheme-link-hover);
+	text-decoration-color: var(--ph-scheme-link-hover);
+}
+
+/* Headings & text inherit */
+[class*="is-style-scheme-"] h1,
+[class*="is-style-scheme-"] h2,
+[class*="is-style-scheme-"] h3,
+[class*="is-style-scheme-"] h4,
+[class*="is-style-scheme-"] h5,
+[class*="is-style-scheme-"] h6,
+[class*="is-style-scheme-"] p,
+[class*="is-style-scheme-"] li,
+[class*="is-style-scheme-"] figcaption,
+[class^="scheme-"] h1,
+[class^="scheme-"] h2,
+[class^="scheme-"] h3,
+[class^="scheme-"] h4,
+[class^="scheme-"] h5,
+[class^="scheme-"] h6,
+[class^="scheme-"] p,
+[class^="scheme-"] li,
+[class^="scheme-"] figcaption {
+	color: inherit;
+}
+
+/* Dividers */
+[class*="is-style-scheme-"] hr,
+[class^="scheme-"] hr {
+	border: 0;
+	border-top: 1px solid var(--ph-scheme-border);
+	opacity: .5;
+}
+
+/* Buttons (core Button) */
+[class*="is-style-scheme-"] .wp-block-button__link,
+[class^="scheme-"] .wp-block-button__link {
+	background: var(--ph-scheme-button-bg);
+	color: var(--ph-scheme-button-text);
+	border-radius: .5rem;
+	border: 1px solid transparent;
+}
+[class*="is-style-scheme-"] .wp-block-button__link:hover,
+[class^="scheme-"] .wp-block-button__link:hover {
+	filter: brightness(0.95);
+}
+
+/* Forms (basic) */
+[class*="is-style-scheme-"] input,
+[class*="is-style-scheme-"] textarea,
+[class*="is-style-scheme-"] select,
+[class^="scheme-"] input,
+[class^="scheme-"] textarea,
+[class^="scheme-"] select {
+	background: var(--ph-color-white);
+	color: var(--ph-color-text-dark);
+	border: 1px solid var(--ph-scheme-border);
+	border-radius: .375rem;
+}
+[class*="is-style-scheme-"] input::placeholder,
+[class*="is-style-scheme-"] textarea::placeholder,
+[class^="scheme-"] input::placeholder,
+[class^="scheme-"] textarea::placeholder {
+	color: var(--ph-scheme-muted);
+}
+
+/* SVG icons follow text color */
+[class*="is-style-scheme-"] svg,
+[class^="scheme-"] svg {
+	fill: currentColor;
+	stroke: currentColor;
+}
+
+/* Selection color */
+[class*="is-style-scheme-"] ::selection,
+[class^="scheme-"] ::selection {
+	background: var(--ph-scheme-text);
+	color: var(--ph-scheme-bg);
+}
+
+/* === SCHEME DEFINITIONS (editor-applied) === */
+.is-style-scheme-light {
+	--ph-scheme-bg: var(--ph-color-white);
+	--ph-scheme-text: var(--ph-color-text-dark);
+	--ph-scheme-link: var(--ph-color-primary);
+	--ph-scheme-link-hover: var(--ph-color-primary);
+	--ph-scheme-border: var(--ph-color-neutral);
+	--ph-scheme-muted: var(--ph-color-text-muted);
+	--ph-scheme-button-bg: var(--ph-color-primary);
+	--ph-scheme-button-text: var(--ph-color-white);
+}
+
+.is-style-scheme-dark,
+.is-style-scheme-primary {
+	--ph-scheme-bg: var(--ph-color-primary);
+	--ph-scheme-text: var(--ph-color-text-light);
+	--ph-scheme-link: var(--ph-color-secondary);
+	--ph-scheme-link-hover: var(--ph-color-accent);
+	--ph-scheme-border: var(--ph-color-light-1);
+	--ph-scheme-muted: rgba(255,255,255,.7);
+	--ph-scheme-button-bg: var(--ph-color-secondary);
+	--ph-scheme-button-text: var(--ph-color-black);
+}
+
+.is-style-scheme-secondary {
+	--ph-scheme-bg: var(--ph-color-secondary);
+	--ph-scheme-text: var(--ph-color-black);
+	--ph-scheme-link: var(--ph-color-primary);
+	--ph-scheme-link-hover: var(--ph-color-primary);
+	--ph-scheme-border: var(--ph-color-primary);
+	--ph-scheme-muted: rgba(0,0,0,.65);
+	--ph-scheme-button-bg: var(--ph-color-primary);
+	--ph-scheme-button-text: var(--ph-color-white);
+}
+
+.is-style-scheme-accent {
+	--ph-scheme-bg: var(--ph-color-accent);
+	--ph-scheme-text: var(--ph-color-black);
+	--ph-scheme-link: var(--ph-color-primary);
+	--ph-scheme-link-hover: var(--ph-color-primary);
+	--ph-scheme-border: var(--ph-color-primary);
+	--ph-scheme-muted: rgba(0,0,0,.65);
+	--ph-scheme-button-bg: var(--ph-color-primary);
+	--ph-scheme-button-text: var(--ph-color-white);
+}
+
+.is-style-scheme-soft {
+	--ph-scheme-bg: var(--ph-color-light-2);
+	--ph-scheme-text: var(--ph-color-text-dark);
+	--ph-scheme-link: var(--ph-color-primary);
+	--ph-scheme-link-hover: var(--ph-color-primary);
+	--ph-scheme-border: var(--ph-color-neutral);
+	--ph-scheme-muted: var(--ph-color-text-muted);
+	--ph-scheme-button-bg: var(--ph-color-primary);
+	--ph-scheme-button-text: var(--ph-color-white);
+}
+
+.is-style-scheme-neutral {
+	--ph-scheme-bg: var(--ph-color-neutral);
+	--ph-scheme-text: var(--ph-color-black);
+	--ph-scheme-link: var(--ph-color-primary);
+	--ph-scheme-link-hover: var(--ph-color-primary);
+	--ph-scheme-border: var(--ph-color-black);
+	--ph-scheme-muted: rgba(0,0,0,.7);
+	--ph-scheme-button-bg: var(--ph-color-primary);
+	--ph-scheme-button-text: var(--ph-color-white);
+}
+
+.is-style-scheme-bg {
+	--ph-scheme-bg: var(--ph-color-bg);
+	--ph-scheme-text: var(--ph-color-text-dark);
+	--ph-scheme-link: var(--ph-color-primary);
+	--ph-scheme-link-hover: var(--ph-color-primary);
+	--ph-scheme-border: var(--ph-color-neutral);
+	--ph-scheme-muted: var(--ph-color-text-muted);
+	--ph-scheme-button-bg: var(--ph-color-primary);
+	--ph-scheme-button-text: var(--ph-color-white);
+}
+
+.is-style-scheme-white {
+	--ph-scheme-bg: var(--ph-color-white);
+	--ph-scheme-text: var(--ph-color-text-dark);
+	--ph-scheme-link: var(--ph-color-primary);
+	--ph-scheme-link-hover: var(--ph-color-primary);
+	--ph-scheme-border: var(--ph-color-neutral);
+	--ph-scheme-muted: var(--ph-color-text-muted);
+	--ph-scheme-button-bg: var(--ph-color-primary);
+	--ph-scheme-button-text: var(--ph-color-white);
+}
+.is-style-scheme-black {
+	--ph-scheme-bg: var(--ph-color-black);
+	--ph-scheme-text: var(--ph-color-white);
+	--ph-scheme-link: var(--ph-color-secondary);
+	--ph-scheme-link-hover: var(--ph-color-accent);
+	--ph-scheme-border: var(--ph-color-light-1);
+	--ph-scheme-muted: rgba(255,255,255,.7);
+	--ph-scheme-button-bg: var(--ph-color-secondary);
+	--ph-scheme-button-text: var(--ph-color-black);
+}
+
+/* === Utility class equivalents (.scheme-*) === */
+.scheme-light {	--ph-scheme-bg: var(--ph-color-white); --ph-scheme-text: var(--ph-color-text-dark); --ph-scheme-link: var(--ph-color-primary); --ph-scheme-link-hover: var(--ph-color-primary); --ph-scheme-border: var(--ph-color-neutral); --ph-scheme-muted: var(--ph-color-text-muted); --ph-scheme-button-bg: var(--ph-color-primary); --ph-scheme-button-text: var(--ph-color-white); }
+.scheme-dark, .scheme-primary { --ph-scheme-bg: var(--ph-color-primary); --ph-scheme-text: var(--ph-color-text-light); --ph-scheme-link: var(--ph-color-secondary); --ph-scheme-link-hover: var(--ph-color-accent); --ph-scheme-border: var(--ph-color-light-1); --ph-scheme-muted: rgba(255,255,255,.7); --ph-scheme-button-bg: var(--ph-color-secondary); --ph-scheme-button-text: var(--ph-color-black); }
+.scheme-secondary { --ph-scheme-bg: var(--ph-color-secondary); --ph-scheme-text: var(--ph-color-black); --ph-scheme-link: var(--ph-color-primary); --ph-scheme-link-hover: var(--ph-color-primary); --ph-scheme-border: var(--ph-color-primary); --ph-scheme-muted: rgba(0,0,0,.65); --ph-scheme-button-bg: var(--ph-color-primary); --ph-scheme-button-text: var(--ph-color-white); }
+.scheme-accent { --ph-scheme-bg: var(--ph-color-accent); --ph-scheme-text: var(--ph-color-black); --ph-scheme-link: var(--ph-color-primary); --ph-scheme-link-hover: var(--ph-color-primary); --ph-scheme-border: var(--ph-color-primary); --ph-scheme-muted: rgba(0,0,0,.65); --ph-scheme-button-bg: var(--ph-color-primary); --ph-scheme-button-text: var(--ph-color-white); }
+.scheme-soft { --ph-scheme-bg: var(--ph-color-light-2); --ph-scheme-text: var(--ph-color-text-dark); --ph-scheme-link: var(--ph-color-primary); --ph-scheme-link-hover: var(--ph-color-primary); --ph-scheme-border: var(--ph-color-neutral); --ph-scheme-muted: var(--ph-color-text-muted); --ph-scheme-button-bg: var(--ph-color-primary); --ph-scheme-button-text: var(--ph-color-white); }
+.scheme-neutral { --ph-scheme-bg: var(--ph-color-neutral); --ph-scheme-text: var(--ph-color-black); --ph-scheme-link: var(--ph-color-primary); --ph-scheme-link-hover: var(--ph-color-primary); --ph-scheme-border: var(--ph-color-black); --ph-scheme-muted: rgba(0,0,0,.7); --ph-scheme-button-bg: var(--ph-color-primary); --ph-scheme-button-text: var(--ph-color-white); }
+.scheme-bg { --ph-scheme-bg: var(--ph-color-bg); --ph-scheme-text: var(--ph-color-text-dark); --ph-scheme-link: var(--ph-color-primary); --ph-scheme-link-hover: var(--ph-color-primary); --ph-scheme-border: var(--ph-color-neutral); --ph-scheme-muted: var(--ph-color-text-muted); --ph-scheme-button-bg: var(--ph-color-primary); --ph-scheme-button-text: var(--ph-color-white); }
+.scheme-white { --ph-scheme-bg: var(--ph-color-white); --ph-scheme-text: var(--ph-color-text-dark); --ph-scheme-link: var(--ph-color-primary); --ph-scheme-link-hover: var(--ph-color-primary); --ph-scheme-border: var(--ph-color-neutral); --ph-scheme-muted: var(--ph-color-text-muted); --ph-scheme-button-bg: var(--ph-color-primary); --ph-scheme-button-text: var(--ph-color-white); }
+.scheme-black { --ph-scheme-bg: var(--ph-color-black); --ph-scheme-text: var(--ph-color-white); --ph-scheme-link: var(--ph-color-secondary); --ph-scheme-link-hover: var(--ph-color-accent); --ph-scheme-border: var(--ph-color-light-1); --ph-scheme-muted: rgba(255,255,255,.7); --ph-scheme-button-bg: var(--ph-color-secondary); --ph-scheme-button-text: var(--ph-color-black); }
+
+/* Legacy numeric aliases */
+.scheme1 { --ph-scheme-bg: var(--ph-color-white); --ph-scheme-text: var(--ph-color-text-dark); --ph-scheme-link: var(--ph-color-primary); --ph-scheme-link-hover: var(--ph-color-primary); --ph-scheme-border: var(--ph-color-neutral); --ph-scheme-muted: var(--ph-color-text-muted); --ph-scheme-button-bg: var(--ph-color-primary); --ph-scheme-button-text: var(--ph-color-white); }
+.scheme2 { --ph-scheme-bg: var(--ph-color-primary); --ph-scheme-text: var(--ph-color-text-light); --ph-scheme-link: var(--ph-color-secondary); --ph-scheme-link-hover: var(--ph-color-accent); --ph-scheme-border: var(--ph-color-light-1); --ph-scheme-muted: rgba(255,255,255,.7); --ph-scheme-button-bg: var(--ph-color-secondary); --ph-scheme-button-text: var(--ph-color-black); }
+.scheme3 { --ph-scheme-bg: var(--ph-color-secondary); --ph-scheme-text: var(--ph-color-black); --ph-scheme-link: var(--ph-color-primary); --ph-scheme-link-hover: var(--ph-color-primary); --ph-scheme-border: var(--ph-color-primary); --ph-scheme-muted: rgba(0,0,0,.65); --ph-scheme-button-bg: var(--ph-color-primary); --ph-scheme-button-text: var(--ph-color-white); }
+
+/* Optional helpers */
+.scheme--outline, .is-style-scheme-outline { background: transparent; border: 1px solid var(--ph-scheme-border); }
+.scheme--compact, .is-style-scheme-compact { padding-top: 1.5rem; padding-bottom: 1.5rem; }

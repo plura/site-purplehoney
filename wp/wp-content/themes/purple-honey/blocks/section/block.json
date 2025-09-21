@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"name": "ph/section",
+	"title": "PH Section",
+	"category": "layout",
+	"supports": {
+		"align": ["wide", "full"],
+		"spacing": { "padding": true, "margin": true }
+	},
+	"styles": [
+		{ "name": "scheme-light", "label": "Scheme: Light", "isDefault": true },
+		{ "name": "scheme-dark", "label": "Scheme: Dark" },
+		{ "name": "scheme-secondary", "label": "Scheme: Secondary" },
+		{ "name": "scheme-accent", "label": "Scheme: Accent" },
+		{ "name": "scheme-soft", "label": "Scheme: Soft" }
+	]
+}

@@ -1,0 +1,78 @@
+# -----------------------------------
+# OS / Editor junk
+# -----------------------------------
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.vscode/
+.idea/
+
+# -----------------------------------
+# DDEV runtime (ignore generated stuff, keep configs)
+.ddev/.downloads/
+.ddev/db_bak/
+.ddev/commands/host/
+.ddev/router_logs/
+.ddev/traefik/
+.ddev/nginx_full/
+.ddev/apache/
+.ddev/ssh/
+
+# -----------------------------------
+# Node / Frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.map
+
+# -----------------------------------
+# WordPress in /wp
+/wp/*
+
+# Keep wp-content
+!/wp/wp-content/
+
+# Ignore everything inside wp-content...
+/wp/wp-content/*
+
+# --- THEMES ---
+!/wp/wp-content/themes/
+# Ignore all themes
+/wp/wp-content/themes/*
+# Keep PurpleHoney theme
+!/wp/wp-content/themes/purple-honey/
+
+# --- PLUGINS ---
+!/wp/wp-content/plugins/
+# Ignore all plugins
+/wp/wp-content/plugins/*
+# Keep PurpleHoney plugin
+!/wp/wp-content/plugins/purple-honey/
+
+# -----------------------------------
+# User uploads & caches
+/wp/wp-content/uploads/
+/wp/wp-content/upgrade/
+/wp/wp-content/cache/
+
+/wp/wp-content/advanced-cache.php
+/wp/wp-content/object-cache.php
+/wp/wp-content/wp-cache-config.php
+
+# -----------------------------------
+# Config / secrets
+wp-config.php
+/wp/wp-config.php
+wp-config-ddev.php
+drushrc.php
+.env
+.env.local
+.env.*.local
+
+# -----------------------------------
+# Composer
+vendor/
+composer.lock

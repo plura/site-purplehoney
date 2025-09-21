@@ -1,0 +1,17 @@
+version: '3.6'
+services:
+  web:
+    volumes:
+      # === Custom Plugins ===
+      - type: bind
+        source: "C:\\Plura\\dev\\code\\wp\\plugins\\plura\\src"
+        target: /var/www/html/wp/wp-content/plugins/plura
+
+      # - type: bind
+      #   source: "C:\\Plura\\dev\\code\\wp\\plugins\\another-plugin"
+      #   target: /var/www/html/wp/wp-content/plugins/another-plugin
+
+      # === Custom Themes ===
+      # - type: bind
+      #   source: "C:\\Plura\\dev\\code\\wp\\themes\\purplehoney"
+      #   target: /var/www/html/wp/wp-content/themes/purple-honey
